@@ -260,3 +260,7 @@ body:has(.ka-start) aside.tl30{display:none!important}
 
 /* Dec 1, 2026: block 9 marks the 30-second box tl30-x on every page except /contact and /free-guides (where it stays visible); hidden from the start so it never flashes. */
 aside.tl30.tl30-x{display:none!important}
+
+/* Dec 1, 2026, Reviews only (page has script#rv-script): keep the hero text box invisible until the Start here panel (.ka-start) is in it, so it doesn't jump (0.32 -> 0.02). Safety: shows anyway after 2.5 s. The green title band stays visible the whole time. */
+html:has(script#rv-script):not(:has(.ka-start)) #hero .mx-auto.max-w-2xl{visibility:hidden;animation:ka-rv-show 0s linear 2.5s forwards}
+@keyframes ka-rv-show{to{visibility:visible}}
