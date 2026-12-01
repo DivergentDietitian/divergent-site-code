@@ -257,3 +257,6 @@ html body.ka-svc #ka-nobook a.ka-nb-p[href*="calendly"],html body.ka-svc a.ka-nb
 
 /* Dec 1, 2026: the old "Read This in 30 Seconds" box (aside.tl30) is never shown on pages with the Start here panel (.ka-start); its lines are copied into that panel anyway. Stops a ~0.6 layout shift. */
 body:has(.ka-start) aside.tl30{display:none!important}
+
+/* Dec 1, 2026: block 9 marks the 30-second box tl30-x on every page except /contact and /free-guides (where it stays visible); hidden from the start so it never flashes. */
+aside.tl30.tl30-x{display:none!important}
