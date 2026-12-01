@@ -254,3 +254,6 @@ html body.ka-svc #ka-nobook a.ka-nb-p[href*="calendly"],html body.ka-svc a.ka-nb
 .mini-faq-item{border:1px solid #d1fae5!important;border-radius:16px!important}
 .mini-faq-item>summary{position:relative!important;padding:16px 54px 16px 18px!important;font-size:17px!important;color:#064e3b!important}
 .mini-faq-item>summary::after{width:26px!important;height:26px!important;border-radius:50%!important;background:#ecfdf5!important;color:#047857!important;display:flex!important;align-items:center!important;justify-content:center!important;right:14px!important;top:50%!important;margin-top:-13px!important;line-height:1!important;transform:none!important}
+
+/* Dec 1, 2026: the old "Read This in 30 Seconds" box (aside.tl30) is never shown on pages with the Start here panel (.ka-start); its lines are copied into that panel anyway. Stops a ~0.6 layout shift. */
+body:has(.ka-start) aside.tl30{display:none!important}
