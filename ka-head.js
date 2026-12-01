@@ -624,7 +624,9 @@ try{
   }
   var k=0;function tick(){var ok=false;try{ok=run()}catch(e){console.warn('KA page types',e)}if(!ok&&++k<30)setTimeout(tick,500)}
   function start(){setTimeout(tick,1800)}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  /* Dec 1, 2026: on svc/about/prov pages, build the photo card + At a glance before first paint (removes a ~0.3 layout shift). Other types keep the 1.8 s wait. */
+  function early(){var ok=function(){var h=document.getElementById('hero');return h&&(h.nextElementSibling||document.readyState!=='loading')};if(ok()){tick();return}var mo=new MutationObserver(function(){if(ok()){mo.disconnect();tick()}});mo.observe(document.documentElement,{childList:true,subtree:true})}
+  if(/^(svc|about|prov)$/.test(cfg.t))early();else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
 }catch(e){console.warn('KA head H29',e)}
