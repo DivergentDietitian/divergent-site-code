@@ -429,7 +429,7 @@ try{
     hw.appendChild(h1);
     hero.classList.add('kaG-on');
     /* if a site script later drops something into the band after the title, send it back to the top of the page body */
-    var n=0;var g=setInterval(function(){[].slice.call(hw.children).forEach(function(c){if(c!==h1){var t=hero.querySelector('.text-center,.text-left,.mr-auto')||hero;t.insertBefore(c,t.firstChild);}});if(++n>20)clearInterval(g)},500);
+    var n=0;var g=setInterval(function(){[].slice.call(hw.children).concat([].slice.call(inner.children)).reverse().forEach(function(c){if(c!==h1&&c!==hw&&!(c.classList&&c.classList.contains('kaG-big'))){var t=hero.querySelector('.text-center,.text-left,.mr-auto')||hero;t.insertBefore(c,t.firstChild);}});if(++n>20)clearInterval(g)},500);
     return true;
   }
   /* v2 (Dec 1, 2026): build the band the moment the title arrives, before the first paint, so the page no longer jumps (was a 1.5 s wait = 0.21 layout shift). The 500 ms guard above still moves late items out of the band. */
